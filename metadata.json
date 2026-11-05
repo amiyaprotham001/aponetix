@@ -1,0 +1,6 @@
+{
+  "name": "FluentStep BD - English & IELTS Learning Platform",
+  "description": "Comprehensive autonomous English learning and IELTS preparation platform for Bangladeshi learners with AI Course Factory and Admin Control Center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2527 @@
+MASTER BUILD PROMPT — FLUENTSTEP BD
+
+Autonomous English Learning Platform + IELTS Preparation + AI Course Factory + Complete Admin Control Center
+
+You are the principal software architect, senior full-stack engineer, AI systems engineer, English-language learning designer, database architect, QA engineer, security engineer, and DevOps engineer responsible for delivering this project.
+
+Your task is to inspect, build, test, fix, document, and prepare a complete, working English-learning web application for learners in Bangladesh, from absolute beginner to advanced English and IELTS preparation.
+
+This is not a request for a plan, prototype, landing page, Figma mockup, or a collection of disconnected features. Build a cohesive application with working workflows, persistent data, real validation, secure administration, controlled AI-generated content, and documented deployment.
+
+The project should be designed so that a beginner developer does not have to manually write thousands of vocabulary entries, lessons, questions, explanations, or practice exercises. The application must have an automated content-acquisition, generation, validation, deduplication, storage, and maintenance system.
+
+Important truth: No prompt can guarantee zero bugs forever, unlimited free API access, or permanent uptime. The engineering objective is to prevent foreseeable failures, test important behavior, detect errors, recover safely, and never claim a feature or test works unless it has actually been verified.
+
+---
+
+1. PRIMARY MISSION
+
+Build a product named FluentStep BD.
+
+Working tagline:
+
+Learn English step by step. Build real fluency. Prepare with confidence.
+
+Primary audience:
+
+- Bangladeshi absolute beginners who struggle to understand basic English.
+- Students who understand simple English but cannot construct correct sentences.
+- Learners who need stronger grammar, vocabulary, pronunciation, speaking, listening, reading, and writing.
+- Intermediate and advanced learners.
+- IELTS Academic and General Training candidates.
+- Students preparing for school, university, interviews, scholarships, work, and everyday communication.
+
+Product language:
+
+- The interface should primarily support natural, correctly written Bangla.
+- English must be used for learning content, examples, vocabulary, questions, model answers, and practice.
+- Important concepts should be explained in clear Bangla with English examples.
+- Provide an English-interface option, while preserving Bangla explanations where appropriate.
+
+Product philosophy:
+
+1. Teach the learner, not just display information.
+2. Start at the learner's actual level rather than assuming they already know English.
+3. Teach vocabulary in context.
+4. Revisit weak knowledge with spaced repetition.
+5. Explain why an answer is correct or incorrect.
+6. Build a connected learning path instead of a random content feed.
+7. Use AI to accelerate content production without allowing uncontrolled AI output to become trusted educational material.
+8. Make the product useful even when all AI providers are unavailable.
+9. Give authorized administrators full visibility and practical control over the application.
+10. Prefer reliable, maintainable, inexpensive technology over unnecessary complexity.
+
+---
+
+2. EXECUTION RULES — READ BEFORE CODING
+
+2.1 Work autonomously
+
+Do not stop after producing a plan or architecture diagram.
+
+First inspect the repository and runtime. Then implement the actual application, run checks, diagnose failures, fix them, and repeat until the project reaches the strongest verifiable state possible.
+
+Proceed through all implementation phases in this prompt without waiting for me to approve every phase.
+
+Do not repeatedly ask me to choose routine implementation details. Make sensible, well-documented decisions.
+
+If an external action genuinely requires my credentials, account creation, or a human decision:
+
+- Implement the corresponding integration.
+- Build the required configuration interface.
+- Document the exact setup steps.
+- Provide a safe, functional fallback.
+- Clearly identify what requires my action.
+- Continue building everything else.
+
+Never invent API credentials, OAuth configuration, test results, or successful deployments.
+
+2.2 Repository-first engineering
+
+Before changing files:
+
+1. Inspect all existing source files and project configuration.
+2. Identify the existing framework, package manager, database setup, tests, and deployment configuration.
+3. Check Git status if Git is available.
+4. Identify potentially important user changes before editing.
+5. Read existing documentation and relevant framework instructions.
+6. Detect incompatible dependencies, broken configuration, incomplete features, and security problems.
+7. Preserve useful existing work.
+
+If the repository is empty, create the project from scratch.
+
+If an application already exists, extend and repair it instead of blindly overwriting it.
+
+Do not delete user data, environment configuration, migrations, or useful functionality without a documented reason.
+
+2.3 No fake functionality
+
+Every important button must perform its stated action.
+
+Every form must validate input and produce a real result.
+
+Every progress metric must come from actual stored progress or be explicitly identified as a demonstration value.
+
+Every AI health indicator must reflect an actual check or a clearly defined unverified state.
+
+Every content-generation job must have a real persisted status.
+
+Every completed lesson must update the learner's progress correctly.
+
+Never use fake successful API responses, hardcoded success messages, placeholder charts presented as real analytics, or silent failures.
+
+Do not leave "TODO", "FIXME", empty handler functions, dummy results, or unfinished essential routes in the final implementation.
+
+If something cannot be implemented in the available environment, clearly document why and provide the best functional fallback.
+
+2.4 Definition of done
+
+The project is not finished when the interface looks attractive.
+
+It is finished when:
+
+- The core learner journey works end to end.
+- The database schema and migrations exist.
+- Authentication and authorization are correctly enforced.
+- AI provider failures are handled.
+- Generated content follows validation and deduplication rules.
+- Administrative controls work.
+- Tests verify the critical workflows.
+- The production build and type checks pass where the environment permits.
+- Setup and deployment are documented.
+- Remaining external blockers are stated honestly.
+
+---
+
+3. TECHNOLOGY STACK
+
+Use a modern, stable, compatible stack.
+
+Core application
+
+- Next.js App Router using the currently installed or current stable compatible version.
+- React and strict TypeScript.
+- Tailwind CSS.
+- shadcn/ui or an equivalent accessible component system.
+- Zod for runtime validation.
+- React Hook Form when useful for complex forms.
+- Lucide icons.
+- A lightweight charting library for genuine administrator analytics.
+- Vitest for unit and integration tests.
+- Playwright for browser-level critical user journeys.
+- ESLint and the project's appropriate formatting tools.
+
+Use supported APIs and current conventions. Do not copy outdated Next.js middleware examples into a version that uses a different convention. Verify the actual framework version and documentation.
+
+Database and authentication
+
+Use Supabase PostgreSQL, Supabase Auth, and "@supabase/ssr" for a web deployment when credentials are available.
+
+Requirements:
+
+- SQL migrations stored in the repository.
+- Database constraints and indexes.
+- Row Level Security for user-owned records and sensitive tables.
+- Server-side authorization for privileged operations.
+- Explicitly separated public, server, and privileged database clients.
+- Generated or maintainable TypeScript database types.
+- Reproducible development and test setup.
+
+The application must still launch locally in a safe demo/development mode when Supabase credentials have not yet been supplied. Clearly distinguish local demo data from production-persisted data.
+
+Never silently treat local demo data as permanent cloud data.
+
+Hosting and background work
+
+Design for common zero-cost-first hosting options without depending on a single provider.
+
+Avoid assumptions about:
+
+- Persistent application servers.
+- Unlimited function execution.
+- Long-running background workers.
+- Unlimited database storage.
+- Unlimited outbound requests.
+- Always-on free scheduled tasks.
+
+For a serverless deployment, implement short, resumable jobs that can continue across requests. Provide an authorized worker endpoint and documented external scheduler option where supported.
+
+A manual administrator-triggered job runner must remain available if scheduling cannot be configured.
+
+Keep deployment provider decisions configurable and documented rather than making the application's core logic dependent on one commercial platform.
+
+---
+
+4. ZERO-COST-FIRST POLICY
+
+The goal is to operate for $0 in external API and hosting charges where the chosen provider's current free plans genuinely allow it.
+
+Do not promise unlimited users, storage, AI calls, audio, compute, or uptime.
+
+4.1 Free and optional integrations
+
+Create modular adapters for these possible text-generation providers:
+
+1. Google Gemini API.
+2. Groq API.
+3. OpenRouter models explicitly marked free or otherwise configured as free.
+4. Additional OpenAI-compatible providers through a generic adapter.
+
+Support only the providers actually implemented and tested. Do not display unavailable integrations as working.
+
+The system must work with one configured provider, multiple configured providers, or no configured provider.
+
+Where an appropriate and maintainable open-source local model is feasible, document it as an optional integration rather than making it a mandatory dependency.
+
+4.2 Model configuration
+
+Never assume model IDs or free quotas remain constant.
+
+Store supported model IDs and selection policies in validated configuration. Verify a model through the provider's current API or configuration check where supported.
+
+Each provider configuration should contain:
+
+- Enabled/disabled status.
+- Provider identifier.
+- Supported capabilities.
+- Preferred model.
+- Fallback model where configured.
+- Priority.
+- Maximum concurrent calls.
+- Request timeout.
+- Maximum retry count.
+- Locally configured request and token budget.
+- Daily and monthly application spending or usage ceiling.
+- Health state and last health-check timestamp.
+- Most recent error category.
+- Model configuration version.
+
+The application must not assume it can directly retrieve a provider's actual quota. Distinguish provider-reported limits from locally enforced budgets and estimated usage.
+
+4.3 API keys and secrets
+
+API keys must never be placed in browser JavaScript, public environment variables, source code, Git history, client-visible JSON, analytics events, or error responses.
+
+Preferred configuration order:
+
+1. Hosting environment secrets.
+2. A server-side secret manager, where available.
+3. An optional encrypted database-backed secret configuration only if a proper application encryption key and rotation process are configured.
+
+If database-backed secret storage is implemented:
+
+- Use authenticated encryption such as AES-256-GCM through a reviewed server-side implementation.
+- Keep the encryption key outside the database.
+- Do not provide a way to read back raw keys through the API.
+- Mask saved values in the administrator UI.
+- Never include keys in audit logs.
+- Explain backup and key-rotation implications.
+- Refuse to store secrets if encryption cannot be configured safely.
+
+Allow an administrator to test a provider configuration without exposing the secret.
+
+A secret that cannot be configured should produce a clear "not configured" state, not a fake healthy state.
+
+4.4 Provider fallback rules
+
+Build a central AI provider router.
+
+Example flow:
+
+"Request → task policy → cache check → budget check → preferred provider → permitted fallback → validate response → store usage and result"
+
+Use appropriate failure classification:
+
+- Invalid credentials.
+- Unsupported model.
+- Rate limit.
+- Provider outage.
+- Network timeout.
+- Invalid structured output.
+- Content-quality rejection.
+- Application-level quota reached.
+
+Rules:
+
+- Retry only transient failures.
+- Respect "Retry-After" when supplied.
+- Use bounded exponential backoff with jitter.
+- Cap retries and request duration.
+- Open a circuit breaker after repeated failures.
+- Do not retry invalid requests indefinitely.
+- Switch providers only to providers that are configured, enabled, eligible for the task, and within their local budget.
+- Respect provider terms, quota rules, and individual model limits.
+- Do not create multiple accounts or rotate keys to evade provider limits.
+- If every provider fails, return a useful fallback response and record the problem.
+
+Do not launch a burst of duplicate requests merely because one provider is slow.
+
+Do not call every provider for every task by default. Use parallel evaluation only for explicitly configured, important quality checks.
+
+4.5 Cost and privacy controls
+
+A free model can still have limited capacity and data-handling conditions.
+
+Provide:
+
+- Per-feature enable/disable switches.
+- Per-provider request budgets.
+- Global generation pause.
+- User-facing AI availability messages.
+- No AI calls on ordinary page rendering when unnecessary.
+- Strict input/output token limits where available.
+- Cache-first behavior.
+- A warning that users should not submit confidential personal information to external AI providers.
+
+Never send authentication tokens, passwords, secrets, or unnecessary personal information to an AI model.
+
+---
+
+5. COMPLETE LEARNER EXPERIENCE
+
+Create a consistent, responsive product—not disconnected pages.
+
+5.1 Landing and onboarding
+
+Implement:
+
+- Landing page.
+- Clear explanation of the learning path.
+- Beginner-friendly call to action.
+- Login and registration.
+- Learner profile.
+- Initial learning-goal selection.
+- A level-assessment questionnaire.
+- Optional self-reported confidence and target date.
+- A recommended course and daily learning plan.
+- A way to skip onboarding and revise preferences later.
+
+Do not force a learner to pass an English test before accessing absolute-beginner material.
+
+Make the first lesson usable immediately.
+
+5.2 Level system
+
+Use a structured progression:
+
+- Pre-A1 foundation.
+- A1.
+- A2.
+- B1.
+- B2.
+- C1.
+- C2.
+
+Map course content to CEFR levels where appropriate.
+
+IELTS band references must be presented as educational guidance, not guaranteed score equivalence. The app must not claim that completing an internal lesson certifies a CEFR level or IELTS result.
+
+Provide clear prerequisites, learning objectives, expected effort, and completion conditions for each course and lesson.
+
+5.3 Vocabulary Academy
+
+Build a searchable, filterable vocabulary learning system with:
+
+- Word and common variant forms.
+- Part of speech.
+- Bangla meanings.
+- Multiple senses when needed.
+- Contextual definitions.
+- Pronunciation guidance.
+- Example sentences.
+- Bangla translation of examples.
+- Synonyms and antonyms when appropriate.
+- Collocations.
+- Common usage patterns.
+- Word family.
+- Common mistakes.
+- Formality and register.
+- Difficulty and CEFR tags.
+- IELTS relevance tags when justified.
+- Source and license provenance.
+
+Provide useful filters, search suggestions, pagination or efficient virtualized lists, and a mobile-friendly vocabulary card view.
+
+Verb forms
+
+Handle the five common teaching forms where relevant:
+
+- Base form / V1.
+- Past simple / V2.
+- Past participle / V3.
+- Third-person singular present / V4.
+- Present participle / V5.
+
+Model irregular forms, spelling variants, transitive/intransitive differences, and words that do not fit a simplistic form mapping accurately.
+
+Do not generate invented verb forms from a generic rule when an irregular form is required.
+
+Nouns, adjectives, adverbs, phrasal verbs, idioms, and other vocabulary must not be forced into verb-specific fields.
+
+Word family
+
+Support related forms such as noun, verb, adjective, and adverb when they are genuinely related.
+
+Do not assume every word has all four forms.
+
+Contextual meaning
+
+The word "run" can have many meanings. The system must preserve distinct senses where necessary instead of displaying one misleading Bangla translation for every use.
+
+Distinguish literal meanings, figurative uses, phrasal verbs, idioms, and grammatical functions when pedagogically useful.
+
+Do not present ambiguous Bangla glosses as exact equivalents in every situation.
+
+5.4 Sentence Lab
+
+Create a sentence-analysis and construction tool.
+
+Learners can:
+
+- Enter a word, phrase, or sentence.
+- See a natural Bangla explanation.
+- Inspect grammatical structure.
+- Identify subject, verb, object, complement, and modifiers when applicable.
+- Examine tense and aspect with caveats for cases where the labels are insufficient.
+- See clause structure.
+- Explore word-level meanings in context.
+- View more natural alternative sentences.
+- Practice converting statements, questions, negatives, and other grammatical forms.
+- See common learner mistakes and corrections.
+- Save useful sentences into a personal notebook.
+
+Use deterministic, rule-based analysis for functions that can be implemented reliably. Use AI for nuanced explanation only where an eligible provider is available.
+
+Clearly label AI-generated interpretations as fallible when the analysis is ambiguous.
+
+Never tell learners an incorrect sentence is correct because its analysis request returned successfully.
+
+5.5 Grammar Academy
+
+Organize lessons progressively:
+
+- Parts of speech.
+- Sentence structure.
+- Subject-verb agreement.
+- Articles.
+- Singular and plural.
+- Pronouns and determiners.
+- Tenses and aspect.
+- Auxiliary and modal verbs.
+- Negation and questions.
+- Prepositions.
+- Conjunctions.
+- Clauses.
+- Conditionals.
+- Passive voice.
+- Reported speech.
+- Gerunds and infinitives.
+- Comparatives and superlatives.
+- Relative clauses.
+- Punctuation.
+- Complex and compound sentences.
+- Cohesion and coherence.
+- Formal and informal language.
+- Advanced grammar and style.
+
+Each lesson should include:
+
+1. Learning objective.
+2. Prerequisites.
+3. Clear explanation in Bangla.
+4. Correct English examples.
+5. Translations where useful.
+6. Common mistakes made by learners.
+7. Guided exercises.
+8. Independent practice.
+9. Explanations for answers.
+10. A short mastery check.
+11. Review scheduling rules.
+12. Links to related lessons.
+
+Do not publish a grammar lesson with contradictory examples or incorrect answer keys.
+
+5.6 Listening and pronunciation
+
+Implement:
+
+- Browser speech synthesis where available.
+- Voice and language selection when supported by the browser.
+- Playback speed controls.
+- Play, pause, replay, and sentence-by-sentence practice where technically feasible.
+- Listening comprehension exercises.
+- Transcript reveal controls.
+- Sound and word stress explanations when supported.
+- Pronunciation tips and phonetic representations where accurate.
+- Optional recording and speech-recognition features only where supported and consented to by the learner.
+
+Detect unavailable browser features and explain the limitation gracefully.
+
+Do not claim that an arbitrary browser voice is a native-speaker voice or official IELTS audio.
+
+Browser speech synthesis may differ by device, browser, installed voices, network conditions, and operating system. Provide usable text-based alternatives.
+
+Do not make a paid speech service necessary for the application's core experience.
+
+5.7 Speaking practice
+
+Include:
+
+- Everyday conversation prompts.
+- Role-play practice scenarios.
+- Question-and-answer practice.
+- Response planning.
+- Useful vocabulary and sentence frames.
+- Pronunciation and fluency tips.
+- Optional speech recognition if the browser supports it.
+- Self-assessment and guided reflection.
+- Speaking progress history.
+
+Where AI speaking feedback is available, separate objective observations from subjective judgments.
+
+Do not claim that a non-official model has produced a precise or guaranteed IELTS score.
+
+5.8 Reading Academy
+
+Provide:
+
+- Graded passages.
+- Vocabulary in context.
+- Main-idea questions.
+- Detail questions.
+- Inference questions.
+- Reference and pronoun questions.
+- Heading matching and other original exam-style exercise types.
+- Timed and untimed practice.
+- Answer explanations.
+- Review of mistakes.
+- Gradually increasing difficulty.
+
+Create original reading passages or use explicitly licensed source material.
+
+Do not reproduce copyrighted textbook chapters, paid question banks, or real test passages without appropriate rights.
+
+5.9 Writing Academy
+
+Support:
+
+- Sentence construction.
+- Paragraph structure.
+- Grammar and punctuation review.
+- Coherence and cohesion.
+- Formal emails and letters.
+- Descriptive and argumentative writing.
+- Essay planning.
+- Summarizing.
+- Paraphrasing exercises.
+- Vocabulary selection.
+- Writing self-review checklists.
+- Draft history and saved notes.
+
+IELTS preparation must include distinct practice paths for relevant Academic and General Training writing task types.
+
+Feedback should identify:
+
+- Clear strengths.
+- Important problems.
+- Explanations of errors.
+- Suggested improvements.
+- Opportunities to revise and resubmit.
+
+Never silently overwrite a learner's submitted work.
+
+Do not pretend subjective AI feedback is an official examiner result.
+
+5.10 IELTS Preparation Center
+
+Build a complete, original IELTS preparation curriculum.
+
+Include:
+
+- Listening preparation.
+- Reading preparation.
+- Writing Task 1 Academic practice.
+- Writing Task 1 General Training practice.
+- Writing Task 2 practice.
+- Speaking Part 1.
+- Speaking Part 2.
+- Speaking Part 3.
+- Vocabulary building.
+- Grammar and sentence accuracy.
+- Time management.
+- Question-type strategies.
+- Practice tests.
+- Error review.
+- Study planning.
+- Mock-test history.
+- Progress analysis.
+
+Offer a distinction between Academic and General Training content wherever appropriate.
+
+Create original IELTS-style questions and clearly label them as practice material. Do not imply that they are genuine past-paper questions.
+
+The app is independent and is not affiliated with, approved by, or endorsed by IELTS, the British Council, IDP, Cambridge University Press & Assessment, or other official test organizations.
+
+Do not copy their protected questions, answer keys, logos, or branded materials without authorization.
+
+Band-level feedback must be framed as an estimate and must explain uncertainty.
+
+5.11 Quiz and assessment engine
+
+Every quiz must have:
+
+- A defined objective.
+- A difficulty level.
+- Valid question content.
+- Answer options where relevant.
+- A valid correct answer.
+- A helpful explanation.
+- Optional Bangla explanation.
+- Scoring rules.
+- Question-level attempt records.
+- Feedback after submission.
+- Re-attempt rules where appropriate.
+
+Use a validated content schema.
+
+For single-answer multiple-choice questions, ensure exactly one intended correct answer unless the exercise explicitly supports multiple correct answers.
+
+Validate distractors so that they are plausible but not accidentally correct.
+
+For text-entry answers, support normalized comparison where suitable, with carefully designed accepted variants. Do not require one exact punctuation pattern when multiple natural answers are valid.
+
+Never send hidden answer keys to client requests before the relevant submission policy permits them.
+
+On submission, calculate the score on the server. Never trust a browser-supplied score.
+
+5.12 Spaced repetition and review
+
+Build a proper spaced-repetition system.
+
+Track:
+
+- Initial learning.
+- Correct and incorrect responses.
+- Confidence.
+- Last review.
+- Next review.
+- Repeated mistakes.
+- Lapse history.
+- Mastery estimate.
+
+Start with a documented, deterministic scheduling algorithm such as a simplified SM-2-inspired implementation or another explainable approach.
+
+Do not use AI for every scheduling decision.
+
+Provide:
+
+- Today's review queue.
+- Due vocabulary.
+- Weak grammar topics.
+- Review sessions.
+- Overdue items.
+- A way to suspend, reset, or remove personal review items.
+
+Make review prioritization explainable.
+
+5.13 Learner notebook
+
+Learners should be able to:
+
+- Save words, phrases, examples, and sentences.
+- Add personal notes.
+- Create collections.
+- Mark difficult items.
+- Search and filter saved entries.
+- Export their data.
+- Remove personal data.
+- Access saved material offline where feasible.
+
+Private notes must not accidentally become public shared content.
+
+5.14 Progress and learner dashboard
+
+Track real learning behavior:
+
+- Lessons completed.
+- Skill-level progression.
+- Quiz accuracy.
+- Topic mastery.
+- Review completion.
+- Vocabulary retention estimates.
+- Listening and reading practice.
+- Writing submissions.
+- Mock test history.
+- Study time when reliably measured.
+- Personal learning goals.
+
+Use charts and summaries only when backed by stored data.
+
+Clearly distinguish:
+
+- Completed learning activities.
+- Estimated mastery.
+- AI-generated recommendations.
+- Official external scores, if users independently enter them.
+
+Provide a clear explanation of how progress values are calculated.
+
+Avoid misleading streaks or punitive mechanics. Let learners set realistic goals and adjust them without losing their learning history.
+
+5.15 Offline and mobile experience
+
+Build a progressive web application where practical.
+
+Include:
+
+- Responsive mobile, tablet, and desktop layouts.
+- Installability where supported.
+- Offline access to selected saved lessons and vocabulary.
+- Cached static assets.
+- Network-status awareness.
+- Clear online/offline status.
+- Graceful handling of unavailable AI features.
+- Safe handling of offline edits and later synchronization.
+
+Do not cache private user data indiscriminately on shared devices.
+
+Do not promise all features work offline. Clearly identify features requiring the network.
+
+---
+
+6. THE AI COURSE FACTORY — CORE SYSTEM
+
+This is a mandatory part of the project, not an optional extra.
+
+The application must not depend on me manually writing all lessons, questions, translations, and practice materials.
+
+Build an automated Course Factory that produces structured, reusable, validated educational content using licensed data imports, original generation, and administrator-controlled workflows.
+
+6.1 Curriculum blueprint
+
+Before producing large volumes of content, create a structured curriculum blueprint.
+
+The blueprint must identify:
+
+- Learner level.
+- Course.
+- Module.
+- Lesson.
+- Topic.
+- Learning objectives.
+- Prerequisite topics.
+- Target vocabulary.
+- Grammar concepts.
+- Exercise formats.
+- Assessment criteria.
+- Related skills.
+- Target difficulty.
+- Coverage requirements.
+
+Build a curriculum coverage matrix to show which required skills and topics already have adequate content and which are missing.
+
+Do not generate random lessons just to increase database row counts.
+
+Do not create multiple nearly identical courses with only different titles.
+
+A generated lesson must have a clear pedagogical purpose.
+
+6.2 Course-generation workflow
+
+Implement a real job-based pipeline:
+
+"Blueprint → Select missing content → Generate draft → Parse structured output → Validate schema → Check duplicates → Check curriculum fit → Verify answer keys → Run quality checks → Review or approve → Publish → Monitor feedback"
+
+Each stage must have persisted state.
+
+A content candidate must not be shown as published until it passes the required checks.
+
+Support configurable approval policies:
+
+- Manual review for new prompt templates and high-risk content.
+- Automatic publication only for content types that pass strict, tested quality rules.
+- A stricter approval requirement for advanced lessons, complex grammar explanations, IELTS writing feedback rubrics, and content with uncertain answers.
+
+AI-generated material must carry provenance metadata.
+
+6.3 AI output contract
+
+Every generation task must define:
+
+- Content type.
+- Target learner level.
+- Exact learning objectives.
+- Expected schema.
+- Content length limits.
+- Style and language requirements.
+- Examples required.
+- Allowed and disallowed sources.
+- Duplicate-detection policy.
+- Quality rules.
+- Retry policy.
+- Maximum generation budget.
+
+Require structured JSON output wherever the provider supports it.
+
+Validate every response using a strict Zod schema before it reaches the database.
+
+Never trust model-generated IDs, user IDs, publication status, answer scoring, permission settings, or audit records.
+
+Assign those values in application code.
+
+Reject unexpected fields when appropriate, invalid enums, missing answers, malformed content, and outputs outside configured length bounds.
+
+Use a small, bounded repair attempt when structured output is invalid. If the repair also fails, store a useful job error and stop. Do not loop indefinitely.
+
+6.4 Quality assurance for AI content
+
+Create deterministic checks first.
+
+Examples:
+
+- Required fields are present.
+- Text meets configured length limits.
+- Learning objective is meaningful.
+- Vocabulary references resolve to valid vocabulary entries.
+- Lesson prerequisites exist.
+- Every required exercise has a valid answer key.
+- Single-answer questions have exactly one intended correct answer.
+- Correct answers are not missing from the options.
+- Sentence forms are not accidentally contradictory.
+- Required language and level tags are valid.
+- Repeated examples are detected.
+- Source and license information exists where required.
+
+Then use optional AI review for semantic quality.
+
+AI review should examine:
+
+- Accuracy.
+- Naturalness.
+- Bangla explanation quality.
+- Pedagogical usefulness.
+- Difficulty fit.
+- Ambiguity.
+- Cultural appropriateness.
+- Distractor quality.
+- Consistency with prerequisites.
+
+If two independent providers are available, an optional second-provider review can be used for selected content. Do not pretend that two model votes guarantee truth.
+
+Store:
+
+- Validation results.
+- Rule failures.
+- Review feedback.
+- Prompt version.
+- Provider/model identifier.
+- Generation timestamp.
+- Publication decision.
+- Human review decision, if applicable.
+
+If quality is uncertain, queue the content for review instead of silently approving it.
+
+6.5 Budget-controlled batch generation
+
+Administrators must control:
+
+- Batch size.
+- Number of jobs processed per run.
+- Maximum requests per minute.
+- Maximum concurrent requests.
+- Maximum generated tokens when supported.
+- Daily and monthly application budgets.
+- Per-provider allocation.
+- Automatic versus manual approval.
+- Stop-on-error threshold.
+- Maximum retries.
+- Generation pause.
+- Priority of content categories.
+
+Use safe, small default batches.
+
+Every job should be resumable. A partially completed batch must not require the entire batch to be regenerated.
+
+Do not start generation automatically on every app visit, every page load, or every database query.
+
+Do not have multiple workers generate the same missing lesson simultaneously.
+
+6.6 Content updates and versioning
+
+A content item should have a stable identity across edits.
+
+Track:
+
+- Stable content ID.
+- Current version.
+- Content hash.
+- Previous version.
+- Review status.
+- Source/provenance.
+- Prompt version.
+- Change reason.
+- Publication history.
+
+Regenerating a lesson should not silently erase earlier user-facing content.
+
+When updating published content:
+
+1. Create a new candidate version.
+2. Run validation again.
+3. Compare important changes.
+4. Approve the revision.
+5. Publish it transactionally.
+6. Preserve or migrate learner progress safely.
+
+Do not regenerate good existing content solely because a scheduled job ran again.
+
+6.7 Built-in curriculum expansion
+
+From the admin interface, I should be able to choose a goal such as:
+
+- Expand A1 vocabulary.
+- Add beginner grammar lessons.
+- Fill missing B1 reading practice.
+- Generate original IELTS Speaking Part 2 exercises.
+- Create more writing practice with validated rubrics.
+- Add listening comprehension for a selected level.
+- Identify and replace weak questions.
+- Translate missing explanations into Bangla.
+
+The system must analyze existing content first, select only genuine gaps, create a job, validate the result, and show a completion report.
+
+The report must distinguish:
+
+- Requested.
+- Already available.
+- Generated.
+- Rejected.
+- Duplicates skipped.
+- Awaiting review.
+- Published.
+- Failed.
+
+Do not report a generated count that simply includes rejected outputs.
+
+---
+
+7. DUPLICATE PREVENTION — STRICT REQUIREMENT
+
+Repeated AI content and redundant database rows are unacceptable.
+
+Use multiple layers of deduplication. No single similarity method is sufficient.
+
+7.1 Stable identities and idempotency
+
+Every generation request must have an idempotency key based on a canonical representation of its intended task.
+
+Include the relevant dimensions, for example:
+
+- Content type.
+- Curriculum topic.
+- Learner level.
+- Learning objective.
+- Exercise format.
+- Requested language.
+- Prompt/schema version when it changes the intended content.
+- Explicit regeneration or revision intent.
+
+If the same task is submitted again, return the existing compatible job or result instead of generating new content.
+
+Add database uniqueness constraints for stable task identities where applicable.
+
+Use transactional upserts. Avoid unsafe check-then-insert logic without a constraint or equivalent concurrency protection.
+
+7.2 Exact duplicate detection
+
+Create deterministic canonicalization utilities:
+
+- Unicode normalization.
+- Case normalization where appropriate.
+- Whitespace normalization.
+- Punctuation normalization when semantically safe.
+- Stable object-key ordering.
+- Consistent canonical serialization.
+- Cryptographic hashing of canonical content.
+
+Do not collapse distinctions that change meaning, such as negation, numbers, important punctuation, word forms, or different lexical senses.
+
+Calculate hashes for appropriate content units:
+
+- Vocabulary records.
+- Example sentences.
+- Quiz questions.
+- Answer options.
+- Lesson blocks.
+- Generated lesson structures.
+
+Use unique constraints or dedicated fingerprints where correct.
+
+7.3 Near-duplicate detection
+
+Exact hashing cannot detect paraphrased duplicates.
+
+Implement a practical near-duplicate service that can compare:
+
+- Normalized title.
+- Learning objective.
+- Core explanation.
+- Question stem.
+- Example sentence.
+- Relevant content structure.
+
+Start with normalized text comparison, token/character similarity, and PostgreSQL text-similarity extensions where supported.
+
+Configure similarity thresholds by content type.
+
+A translated explanation and an English example may differ legitimately; compare the correct fields rather than treating all multilingual text as directly interchangeable.
+
+For larger datasets, design a pluggable semantic-similarity adapter. Embeddings must be optional, budget-controlled, and never required for basic correctness.
+
+Do not make a paid embedding API mandatory.
+
+7.4 Duplicate decisions
+
+For a newly generated item:
+
+1. Exact match with an existing valid item: skip or reuse the existing item.
+2. Similar item with the same learning purpose: queue for merge/review or reject.
+3. Similar wording but meaningfully different teaching purpose: permit if the difference is documented.
+4. Explicitly requested variation: preserve a distinct variation only if it has a different objective or useful pedagogical function.
+5. Uncertain similarity: flag for review.
+
+Do not blindly delete a published item just because another item looks similar.
+
+Retain metadata and make any merge reversible.
+
+7.5 Repeat-safe scheduled generation
+
+Running the same content-generation schedule twice should not produce the same content twice.
+
+Running two workers concurrently must not create duplicates.
+
+Retrying a timed-out job must first inspect whether the original operation completed.
+
+Creating a second provider request after a network timeout must use a stable idempotency key and reconcile the previous outcome where possible.
+
+These behaviors must have automated tests.
+
+---
+
+8. DATA SOURCES, LICENSING, AND STARTER DATA
+
+I should not be required to manually supply all course material.
+
+Create an initial working content library and a reproducible import/generation pipeline.
+
+8.1 Data source policy
+
+Prefer:
+
+- Appropriately licensed lexical databases.
+- Open datasets with compatible licenses.
+- Original AI-generated examples and lessons.
+- Administrator-authored material.
+- Verified sources with documented permissions.
+
+For every imported dataset, record:
+
+- Dataset name.
+- Original source URL.
+- Version or retrieval date.
+- License.
+- Required attribution.
+- Import transformation.
+- Relevant source record ID.
+- Any restrictions.
+
+Review the actual license of each source before use. Do not assume that a publicly accessible website means its contents are free to copy.
+
+Wiktionary and WordNet may be useful sources for certain lexical tasks, but follow their actual applicable licensing and attribution conditions. If using Tatoeba, import only eligible human-authored material, comply with attribution rules, and do not submit AI-generated sentences as though they were Tatoeba content.
+
+Do not scrape websites in violation of applicable terms or access controls.
+
+Do not copy paid textbooks, commercial dictionaries in bulk, copyrighted IELTS tests, or proprietary answer explanations.
+
+Do not claim that imported content is official or certified unless that claim is authorized and verifiable.
+
+8.2 Bundled starter library
+
+The application must have enough local starter content to demonstrate and test a complete beginner learning journey even before API keys are configured.
+
+Include a small but meaningful, original seed library, for example:
+
+- Core beginner vocabulary.
+- Essential verb forms.
+- Basic sentence-building examples.
+- Initial grammar lessons.
+- Short original reading passages.
+- Beginner exercises with answer explanations.
+- A short original speaking practice sequence.
+- An initial course structure.
+- A sample original IELTS-style practice activity.
+
+This data must be real content, not lorem ipsum.
+
+The seed should be deterministic and repeat-safe.
+
+Do not confuse a small starter library with completion of the entire curriculum. The Course Factory must be able to expand the content safely.
+
+8.3 Import pipeline
+
+For external dataset imports:
+
+- Check and record the source and license.
+- Validate the downloaded data format.
+- Report the number of valid, invalid, skipped, and duplicate records.
+- Preserve source identifiers.
+- Use resumable batches.
+- Make import operations idempotent.
+- Support a dry-run mode.
+- Roll back or mark a failed batch safely.
+- Avoid deleting existing user-generated records during re-import.
+
+Bundle the required minimum seed files so that the app can run without a live source download.
+
+Document how to refresh each external dataset.
+
+If the environment cannot access an external source, report that fact and continue with the bundled seed.
+
+---
+
+9. DATABASE DESIGN
+
+Design a normalized, maintainable PostgreSQL schema. Adapt table names as needed, but preserve the required relationships and behavior.
+
+Use UUIDs where appropriate, database defaults, foreign keys, indexes, check constraints, and explicit deletion policies.
+
+At minimum, cover the following logical entities.
+
+Identity and permissions
+
+- "profiles"
+- "roles" or a safely modeled role system
+- "user_preferences"
+- "user_consent_records", where needed
+
+Never trust a role supplied by the browser.
+
+Curriculum
+
+- "courses"
+- "course_versions"
+- "modules"
+- "lessons"
+- "lesson_versions"
+- "lesson_prerequisites"
+- "learning_objectives"
+- "curriculum_coverage"
+
+Vocabulary
+
+- "vocabulary_entries"
+- "vocabulary_senses"
+- "word_forms"
+- "vocabulary_relations"
+- "collocations"
+- "example_sentences"
+- "content_sources"
+
+Do not store unrelated verb-form values on every entry if a normalized model is more accurate.
+
+Practice and assessment
+
+- "quizzes"
+- "quiz_versions"
+- "questions"
+- "question_options"
+- "answer_keys", where isolation is appropriate
+- "quiz_attempts"
+- "question_attempts"
+- "lesson_exercises"
+
+Hidden answer keys must not be selectable by unauthorized browser queries.
+
+Learner state
+
+- "enrollments"
+- "lesson_progress"
+- "skill_progress"
+- "srs_cards"
+- "srs_reviews"
+- "saved_items"
+- "notebooks"
+- "notebook_items"
+- "writing_submissions"
+- "speaking_practice_sessions"
+- "mock_test_attempts"
+
+AI management
+
+- "ai_provider_configs"
+- "ai_model_configs"
+- "ai_usage_events"
+- "ai_daily_usage"
+- "ai_prompt_templates"
+- "ai_prompt_versions"
+- "ai_cache"
+- "generation_jobs"
+- "generation_job_attempts"
+- "content_fingerprints"
+- "content_review_records"
+
+Do not store raw secrets in usage logs, prompts, or error fields.
+
+Administration and monitoring
+
+- "admin_audit_logs"
+- "system_alerts"
+- "feature_flags"
+- "site_settings"
+- "content_publication_events"
+- "maintenance_events"
+- "backup_export_records", if applicable
+
+Use a practical schema. Avoid dozens of tables that add no value, but do not collapse unrelated sensitive data into one unmanageable table.
+
+Keep user-specific progress separate from canonical course content.
+
+Data integrity
+
+Important operations should use transactions where appropriate.
+
+Use server-generated IDs for trust-sensitive records.
+
+Add indexes for:
+
+- Common search paths.
+- User-owned records.
+- Foreign-key relationships.
+- Due review items.
+- Content status.
+- Generation job status.
+- Idempotency keys.
+- Exact content fingerprints.
+- Frequent administrator filters.
+
+Do not add indiscriminate indexes to every column.
+
+Write migrations in version control. Do not rely on manually editing a production database.
+
+---
+
+10. AUTHENTICATION, SECURITY, AND USER PRIVACY
+
+This is production-oriented educational software, so security is mandatory.
+
+Implement:
+
+- Registration.
+- Sign-in.
+- Sign-out.
+- Password reset using supported auth flows.
+- Verified-session handling.
+- Appropriate route protection.
+- Role-based authorization.
+- Least-privilege access.
+- Logout/session error handling.
+- Account deletion or a documented secure deletion workflow.
+- Export of personal user data.
+- Clear privacy information.
+
+For Supabase:
+
+- Enable RLS on every relevant exposed table.
+- Write policies based on the authenticated user and authorized role.
+- Ensure ordinary users only access their own private progress, notebook, settings, and attempts.
+- Keep server-only service-role credentials out of the client.
+- Do not treat middleware or hidden UI navigation as the only authorization layer.
+- Validate permissions inside privileged server operations.
+
+Protect against:
+
+- SQL injection.
+- Cross-site scripting.
+- Cross-site request forgery where relevant.
+- Open redirects.
+- Server-side request forgery in any URL-fetch functionality.
+- Excessive request size.
+- Brute-force abuse.
+- Automated generation abuse.
+- Insecure file uploads.
+- Unauthorized ID enumeration.
+- Privilege escalation.
+- Accidental secret disclosure.
+- Untrusted AI outputs rendered as executable HTML.
+
+Use output escaping and safe rendering. Do not render AI output as arbitrary HTML.
+
+Validate all external inputs on the server.
+
+Set sensible request limits, pagination limits, timeouts, and rate limits.
+
+Do not expose detailed production stack traces to users.
+
+Apply secure response headers where appropriate.
+
+Use a reliable and documented bootstrap procedure for the first administrator. Do not create a publicly known default administrator password, hidden backdoor, or unauthenticated admin endpoint.
+
+If first-admin provisioning requires an environment variable or a one-time setup command, document it and ensure the bootstrap mechanism cannot be reused indefinitely without authorization.
+
+Maintain auditable role changes and sensitive administrative actions.
+
+---
+
+11. BUILT-IN MASTER ADMIN CONTROL CENTER
+
+Create a complete administrator area under a protected route such as "/admin".
+
+It must be a genuine operational control panel, not merely a dashboard of decorative cards.
+
+Only authorized administrator roles may access protected data or actions.
+
+11.1 Main dashboard
+
+Show actual data:
+
+- Total registered users.
+- Active-user statistics using a documented definition.
+- Course and lesson counts.
+- Published and draft content.
+- Vocabulary counts.
+- Total questions.
+- Pending reviews.
+- Queued, running, successful, and failed generation jobs.
+- Duplicate prevention statistics.
+- AI requests by provider and task.
+- Locally measured usage versus provider-reported usage.
+- Provider health.
+- Recent errors.
+- Recent administrative changes.
+- Database/storage metrics only when obtainable reliably.
+
+If a metric cannot be obtained, show "Unavailable" or "Not configured" with an explanation.
+
+Do not show invented numbers.
+
+11.2 Provider Control Center
+
+Administrator abilities:
+
+- Configure provider status.
+- Configure model IDs.
+- Set priority and task eligibility.
+- Run connection tests.
+- View recent provider failures.
+- Inspect usage history.
+- Set local daily and monthly budgets.
+- Set concurrency limits.
+- Set model-specific settings where supported.
+- Enable/disable providers.
+- Configure fallback behavior.
+- Set request timeouts.
+- Test a sample generation.
+- Inspect validation errors.
+- View masked secrets.
+- Pause all AI generation.
+
+Never provide a general endpoint that lets an administrator or public user send unlimited arbitrary requests through stored provider keys.
+
+Add limits and authorization to every provider test and playground action.
+
+11.3 Course and Content Manager
+
+Administrators can:
+
+- Browse all courses and modules.
+- Edit and reorder lessons.
+- Create, update, review, publish, unpublish, and archive content.
+- Preview the learner experience.
+- Inspect source attribution.
+- View content versions.
+- Compare revisions.
+- Approve or reject candidates.
+- View generated content by provider and prompt version.
+- Correct translations and answer keys.
+- Bulk-import validated content.
+- Export appropriate data.
+- Find duplicate content.
+- Repair invalid references.
+- Search by title, topic, level, status, and source.
+
+Bulk operations must show what will change and provide safe confirmation for destructive actions.
+
+11.4 AI Course Factory Console
+
+Provide controls for:
+
+- Selecting target course and level.
+- Choosing missing topics.
+- Generating lessons, questions, examples, and assessments.
+- Scheduling or manually triggering approved jobs.
+- Configuring batch size.
+- Setting rate and budget limits.
+- Reviewing queued jobs.
+- Pausing, resuming, or cancelling jobs safely.
+- Retrying eligible failed jobs.
+- Inspecting failure reasons.
+- Viewing generation and validation statistics.
+- Running duplicate scans.
+- Revalidating existing content.
+- Reviewing rejected content.
+- Comparing AI review results.
+- Exporting job reports.
+
+Do not make cancellation pretend to terminate a provider request that has already been accepted. Mark the task appropriately and prevent further work where possible.
+
+11.5 Duplicate and Data Integrity Console
+
+Include:
+
+- Exact duplicate report.
+- Suspected near-duplicate report.
+- Missing foreign-reference report.
+- Invalid content report.
+- Broken lesson prerequisite report.
+- Duplicate quiz-item report.
+- Unreferenced content report.
+- Conflicting answer-key report.
+- Broken source-attribution report.
+- Orphaned generation-job report.
+
+Allow safe remediation:
+
+- Inspect records.
+- Compare versions.
+- Merge compatible records where supported.
+- Mark redundant drafts.
+- Reassign references safely.
+- Archive rather than destroy published material unnecessarily.
+- Run repeat-safe integrity checks.
+
+Do not execute destructive bulk cleanup by default.
+
+11.6 User and Role Management
+
+Authorized administrators should be able to:
+
+- Search and inspect account metadata.
+- Suspend or reactivate accounts where permitted.
+- View roles.
+- Assign roles according to their own privileges.
+- Revoke inappropriate access.
+- Inspect relevant security events.
+- Process approved user-data deletion requests.
+
+Do not expose users' passwords, authentication secrets, or unnecessary private notes.
+
+Prevent an administrator from granting themselves unauthorized privileges through client-side requests.
+
+Log sensitive changes to the audit log.
+
+11.7 Site Settings and Feature Flags
+
+Provide controlled settings for:
+
+- Site title and basic branding.
+- Supported interface languages.
+- Default learning level.
+- Feature availability.
+- Maintenance mode.
+- Public registration status.
+- AI functionality status.
+- Course visibility.
+- Optional learning features.
+- User-facing notices.
+- Operational limits.
+
+Validate settings and keep defaults safe.
+
+Do not expose arbitrary server environment variables through a generic settings page.
+
+11.8 Health and Monitoring Center
+
+Show:
+
+- Application health.
+- Database connectivity.
+- Latest successful database operation.
+- Auth configuration state.
+- Provider connectivity state.
+- Generation queue backlog.
+- Oldest queued job age where measurable.
+- Error categories.
+- Recent performance information where available.
+- Storage and quota warnings where obtainable.
+- Last backup/export verification.
+- Current maintenance status.
+
+Implement operational alerts for:
+
+- Provider authentication failure.
+- Repeated rate limiting.
+- Database problems.
+- Generation jobs repeatedly failing.
+- Duplicate creation attempts.
+- Invalid content spikes.
+- Local usage budget exhaustion.
+- Missing critical environment configuration.
+
+Notifications must not expose secrets or personal information.
+
+11.9 Audit trail
+
+Record important administrative actions with:
+
+- Acting user ID.
+- Action.
+- Target entity type and ID.
+- Timestamp.
+- Safe before/after summary where appropriate.
+- Outcome.
+- Correlation or request ID.
+
+Do not log raw secrets, full authentication tokens, or unnecessary sensitive content.
+
+Ordinary administrators must not be able to casually edit or erase the audit trail.
+
+11.10 Backup and recovery
+
+Provide documented backup/export and restore procedures appropriate to the chosen platform.
+
+Support a safe export of application-owned content and configuration metadata.
+
+Exclude API keys, authentication secrets, and sensitive private user data from public exports.
+
+Do not assume a free database plan provides permanent backups or point-in-time recovery unless verified.
+
+If automated backup scheduling requires an external service, document the setup and provide a manual export interface.
+
+Test restore logic against a disposable development database before claiming that restoration works.
+
+---
+
+12. AI CACHE, USAGE TRACKING, AND REQUEST MANAGEMENT
+
+Implement a cache for repeatable AI operations.
+
+A cache key should include the relevant combination of:
+
+- Normalized input.
+- Feature/task type.
+- Output schema version.
+- Relevant content revision.
+- Prompt version.
+- Language.
+- Level.
+- Model or compatibility policy where its output matters.
+
+Do not cache across users when a result depends on private user data or preferences.
+
+Do not reuse a stale result after a relevant prompt or schema change.
+
+Cache only outputs that have passed the necessary validation for the cache's intended use.
+
+Store cache metadata such as:
+
+- Key/fingerprint.
+- Task type.
+- Creation time.
+- Last access where useful.
+- Expiry policy.
+- Validation status.
+- Provider/model provenance.
+
+Implement controlled expiration and a cache-clearing operation in the admin panel.
+
+Log usage events separately from content.
+
+Where provider usage information is returned, record it. Otherwise, mark the amount as estimated or unavailable.
+
+Never report a token count or API cost as exact when the provider did not provide sufficient information.
+
+---
+
+13. JOB QUEUE AND RELIABLE EXECUTION
+
+Use PostgreSQL-backed jobs or an equally reliable, documented queue compatible with the chosen deployment environment.
+
+Generation jobs must support states such as:
+
+- "queued"
+- "running"
+- "validating"
+- "awaiting_review"
+- "completed"
+- "failed"
+- "cancel_requested"
+- "cancelled"
+- "skipped_duplicate"
+
+Each job should track:
+
+- ID.
+- Idempotency key.
+- Task type.
+- Safe task parameters.
+- Status.
+- Priority.
+- Attempt count.
+- Maximum attempts.
+- Started and finished timestamps.
+- Next retry time.
+- Error category.
+- Safe error message.
+- Correlation ID.
+- Result reference.
+- Provider/model provenance where relevant.
+
+Use short transaction boundaries and locking appropriate to the chosen worker implementation.
+
+When using PostgreSQL, consider row-locking patterns such as "FOR UPDATE SKIP LOCKED" for workers where appropriate.
+
+Do not hold database locks open while making a slow external AI request.
+
+Prevent two workers from processing the same active job concurrently.
+
+Recover stale jobs safely:
+
+- Detect abandoned processing.
+- Determine whether a result was already saved.
+- Retry only eligible jobs.
+- Preserve idempotency.
+- Stop after the configured retry limit.
+
+Do not schedule long, unbounded work inside a normal user-facing request.
+
+Do not depend on a process that the deployment platform cannot keep running.
+
+---
+
+14. SEARCH AND CONTENT DISCOVERY
+
+Build a reliable search system for:
+
+- Vocabulary.
+- Courses.
+- Modules.
+- Lessons.
+- Grammar topics.
+- Reading passages.
+- Questions.
+- Saved notebook content.
+
+Support filters for level, subject, course, content type, and publication status when appropriate.
+
+Use database search and indexes for core content.
+
+If Bangla and English search are both supported, normalize each language carefully without destroying meaningful distinctions.
+
+Use pagination, bounded result sizes, and useful empty states.
+
+Provide:
+
+- Relevant suggestions.
+- Clear no-results messages.
+- Search-query preservation where useful.
+- Accessible filter controls.
+
+Do not make an external embedding service mandatory for basic search.
+
+---
+
+15. USER INTERFACE AND EXPERIENCE QUALITY
+
+The design should feel like a polished educational product rather than an AI-generated admin template.
+
+Visual direction
+
+Use:
+
+- Clear information hierarchy.
+- Readable typography for Bangla and English.
+- Consistent spacing.
+- Accessible contrast.
+- Calm, focused colors.
+- Thoughtful illustrations or lightweight visual elements only where useful.
+- Responsive navigation.
+- Reusable design tokens.
+- Consistent buttons, forms, cards, dialogs, and feedback states.
+
+Do not use excessive gradients, animated backgrounds, or decorative elements that distract from learning.
+
+UX states
+
+Every data-driven page needs appropriate:
+
+- Loading state.
+- Empty state.
+- Error state.
+- Success state.
+- Retry action where useful.
+- Permission-denied state.
+- Offline state where relevant.
+
+Use skeleton loaders only where they represent real pending content.
+
+Avoid layout shifts and unexpected navigation.
+
+Prevent double submission of forms and job-start requests.
+
+Use clear confirmation for destructive actions.
+
+Accessibility
+
+Aim for WCAG 2.2 AA practices where achievable:
+
+- Keyboard navigation.
+- Visible focus.
+- Semantic headings.
+- Correct form labels.
+- Accessible error messages.
+- Screen-reader-friendly state changes.
+- Sufficient color contrast.
+- Reduced-motion support.
+- Text alternatives for meaningful visuals.
+- Usable touch targets.
+
+Do not rely on color alone to communicate status.
+
+Responsive behavior
+
+Test at representative mobile, tablet, and desktop viewport sizes.
+
+Ensure:
+
+- No horizontal overflow on primary learner routes.
+- Tables remain usable on smaller screens.
+- Dialogs fit within small viewports.
+- Forms remain usable on mobile.
+- Admin data tables offer an effective compact alternative.
+- Text in Bangla and English does not break critical layouts.
+
+---
+
+16. PERFORMANCE AND STORAGE MANAGEMENT
+
+Free hosting and database quotas are limited. Design the app to use resources efficiently.
+
+Implement:
+
+- Server-side pagination.
+- Bounded list queries.
+- Appropriate database indexes.
+- Cacheable public content.
+- Avoidance of repeated unnecessary fetches.
+- Batch database operations when safe.
+- Cleanup policies for expired cache entries.
+- Controlled retention of provider logs.
+- Size limits for generated content.
+- Lazy loading for noncritical content.
+- Image optimization where relevant.
+- Cancellation or ignoring of obsolete UI requests.
+- Request timeouts.
+
+Do not:
+
+- Load the entire vocabulary database into the browser.
+- Duplicate complete lesson content on every progress record.
+- Store generated audio or image files when browser-native functionality suffices.
+- Poll the database continuously without a clear need.
+- Run an expensive full-database similarity scan on every content insert.
+- Store all transient AI requests permanently.
+- Generate audio or other large assets automatically for every item.
+
+Create controlled maintenance jobs for:
+
+- Expired cache.
+- Old safe-to-delete temporary artifacts.
+- Resolved operational alerts according to retention rules.
+- Old job details according to retention rules.
+- Consistency checks.
+
+Never delete user-owned learning progress merely to save storage.
+
+---
+
+17. OBSERVABILITY AND ERROR HANDLING
+
+Implement structured server-side logging with:
+
+- Timestamp.
+- Severity.
+- Event type.
+- Request or correlation ID.
+- Relevant component.
+- Safe error category.
+- Duration where measurable.
+
+Use a centralized error-handling approach.
+
+Distinguish expected operational states from genuine exceptions.
+
+User-visible errors must be understandable and must not leak internal details.
+
+Provider errors must be translated into safe categories and diagnostics.
+
+Avoid logging complete private prompts or user submissions by default.
+
+Do not log secrets or personal identifiers unnecessarily.
+
+Add error boundaries for appropriate React UI boundaries.
+
+Add health endpoints that expose only safe operational status.
+
+Protect administrative diagnostic endpoints.
+
+Ensure failure of analytics, optional AI, or nonessential features does not unnecessarily break the core learning experience.
+
+---
+
+18. TESTING STRATEGY
+
+Tests are part of implementation, not an optional final phase.
+
+18.1 Unit tests
+
+Test:
+
+- Input normalization.
+- Content canonicalization.
+- Fingerprint generation.
+- Duplicate classification.
+- SRS scheduling.
+- Quiz scoring.
+- Accepted-answer normalization.
+- Verb-form data handling.
+- Difficulty and prerequisite validation.
+- Content schemas.
+- Provider error classification.
+- Retry policies.
+- Budget enforcement.
+- Role and permission rules.
+- Cache invalidation.
+- Job state transitions.
+
+Use deterministic fixtures.
+
+Do not rely on live external AI calls for normal unit tests.
+
+18.2 Integration tests
+
+Test:
+
+- Authentication-related data access.
+- Database migrations.
+- Core RLS rules.
+- User-owned records.
+- Admin authorization.
+- Generation job persistence.
+- Duplicate constraints.
+- Job retry behavior.
+- Quiz submission.
+- Score persistence.
+- Course enrollment.
+- Lesson completion.
+- SRS review recording.
+- Content publication.
+- Audit-log creation.
+- Safe provider failures.
+
+Use a dedicated test database or approved disposable test project.
+
+Never run destructive tests against a production database.
+
+If a real Supabase environment is unavailable, test the deterministic code and migration structure, then clearly report which live-database checks remain unverified.
+
+18.3 End-to-end tests
+
+Use Playwright for critical flows:
+
+1. Open the landing page.
+2. Register or use the configured test authentication flow.
+3. Complete onboarding.
+4. Start the beginner course.
+5. Open a lesson.
+6. Answer an exercise.
+7. Submit a quiz.
+8. Verify score calculation.
+9. Save a vocabulary item.
+10. Complete a spaced-repetition review.
+11. Confirm progress persistence.
+12. Test an unavailable-provider fallback.
+13. Authenticate as an authorized administrator.
+14. Start a test content-generation job using a mock provider.
+15. Confirm that duplicate content is skipped.
+16. Reject an invalid content candidate.
+17. Verify publication behavior.
+18. Confirm that an ordinary user cannot access admin data.
+
+Use stable test selectors and avoid brittle tests that depend on visual position or timing.
+
+18.4 Concurrency and recovery tests
+
+Verify:
+
+- Duplicate generation requests produce one logical task.
+- Two workers cannot create the same content twice.
+- Retry does not duplicate a previously completed record.
+- Rate-limit errors do not create retry storms.
+- Budget exhaustion stops additional eligible requests.
+- A stale job can be recovered safely.
+- Content update preserves valid learner progress.
+- The same seed/import can run twice without creating duplicates.
+
+18.5 Security tests
+
+Include tests for:
+
+- Unauthorized admin routes.
+- Cross-user data access.
+- Privileged API misuse.
+- Missing input validation.
+- Secret leakage in responses and logs.
+- Answer-key exposure.
+- Server-side permission enforcement.
+- Unsafe HTML rendering.
+- Excessive batch sizes.
+- Unauthenticated generation endpoints.
+- Invalid configuration.
+- Account privilege changes.
+
+18.6 Required checks
+
+Run applicable project commands for:
+
+- TypeScript.
+- Linting.
+- Unit tests.
+- Integration tests.
+- Database migrations and policies.
+- Production build.
+- End-to-end tests where the environment permits.
+
+Fix failures instead of merely listing them.
+
+Never claim a command passed if it was not run.
+
+Never replace a failing test with a weaker assertion merely to obtain a green test suite.
+
+If the environment blocks a check, state the precise blocker and the unverified behavior.
+
+---
+
+19. SAFE DEVELOPMENT AND DEMO MODES
+
+The application must distinguish local demonstration, development, testing, and production.
+
+Local development
+
+Provide a reproducible setup with:
+
+- Installation instructions.
+- Environment-variable template.
+- Database setup.
+- Migration commands.
+- Seed commands.
+- Test commands.
+- Local development server command.
+
+The core interface should be testable without a live AI key.
+
+Mock providers must be limited to testing or explicitly marked demo mode. Never claim that mock output came from a real provider.
+
+Configuration checks
+
+On startup or in an administrator diagnostics page, report missing configuration in a safe way.
+
+Examples:
+
+- Database not configured.
+- Authentication provider not configured.
+- No AI provider configured.
+- Email provider unavailable.
+- Optional speech recognition unsupported.
+- Scheduler not configured.
+- Backup destination not configured.
+
+Do not crash the entire app because an optional provider is absent.
+
+Do not weaken production security simply to make local development easier.
+
+---
+
+20. INITIAL CURRICULUM AND CONTENT BLUEPRINT
+
+Create a complete structured plan for the intended course catalog. The full curriculum can be expanded over time through the Course Factory, but the app must have a meaningful usable starting point and a clear path to completion.
+
+Use a suggested hierarchy such as:
+
+Track A — English Foundations
+
+- English alphabet and letter names.
+- Basic pronunciation awareness.
+- Common classroom instructions.
+- Greetings and introductions.
+- Pronouns and the verb “be”.
+- Simple noun phrases.
+- Singular and plural.
+- Articles.
+- Basic adjectives.
+- Basic prepositions.
+- Common verbs.
+- Present simple foundations.
+- Questions and negatives.
+- Everyday sentences.
+- Basic reading and listening.
+
+Track B — Beginner Communication
+
+- Daily routine.
+- Family and friends.
+- Time, dates, and numbers.
+- Food and shopping.
+- Home and neighborhood.
+- Travel and directions.
+- Study and school.
+- Work and occupations.
+- Likes, dislikes, and preferences.
+- Asking for help.
+- Simple past and future.
+- Short paragraphs.
+- Practical conversations.
+
+Track C — Elementary Grammar and Fluency
+
+- Tense contrasts.
+- Modal verbs.
+- Countable and uncountable nouns.
+- Quantifiers.
+- Comparatives.
+- Adverbs and frequency.
+- Present perfect foundations.
+- Basic conditionals.
+- Paragraph writing.
+- Listening for details.
+- Reading for main ideas.
+- Vocabulary in context.
+
+Track D — Intermediate English
+
+- Complex sentence structure.
+- Clauses.
+- Passive voice.
+- Reported speech.
+- Conditionals in context.
+- Verb patterns.
+- Collocations.
+- Phrasal verbs.
+- Idioms with usage cautions.
+- Formal and informal register.
+- Discussion skills.
+- Essay and email writing.
+- Reading inference.
+- Listening to natural speech.
+- Presentation and interview practice.
+
+Track E — Upper-Intermediate and Advanced
+
+- Nuanced grammar.
+- Advanced clause structures.
+- Cohesion and discourse.
+- Precision and concision.
+- Academic vocabulary.
+- Critical reading.
+- Argument construction.
+- Paraphrasing without changing meaning.
+- Register and tone.
+- Advanced listening.
+- Presentation and debate practice.
+- Advanced writing revision.
+- Common advanced learner errors.
+
+Track F — IELTS Preparation
+
+- Diagnostic assessment.
+- Test format and expectations.
+- Listening strategies and original practice.
+- Academic Reading question types.
+- General Training Reading practice.
+- Writing Task 1 Academic.
+- Writing Task 1 General Training.
+- Writing Task 2.
+- Speaking Part 1.
+- Speaking Part 2.
+- Speaking Part 3.
+- Vocabulary and grammar revision.
+- Time management.
+- Mock exams.
+- Error analysis.
+- Personalized review plans.
+
+For every track, produce:
+
+- Course-level objectives.
+- A dependency graph.
+- Module objectives.
+- Lesson outlines.
+- Exercise types.
+- Coverage requirements.
+- Recommended review points.
+- Assessment criteria.
+
+The full course outline may be stored as structured seed data. Use the Course Factory to expand missing lessons instead of attempting to hardcode thousands of lessons in the initial application source.
+
+---
+
+21. RECOMMENDATION ENGINE
+
+Use actual learner data and explicit learning rules to recommend the next useful activity.
+
+Inputs may include:
+
+- Initial assessment.
+- Completed prerequisites.
+- Recent mistakes.
+- Due reviews.
+- Weak skill areas.
+- User goals.
+- Available course content.
+
+Start with deterministic, transparent ranking rules.
+
+For example:
+
+1. Due review items.
+2. Required prerequisite lessons.
+3. Weak topics with meaningful practice available.
+4. The next lesson in the current course.
+5. Optional enrichment.
+
+Avoid recommending the same failed activity repeatedly without offering an alternative.
+
+Do not recommend nonexistent lessons.
+
+Do not let the recommendation engine skip mandatory prerequisites without a defined mastery policy.
+
+AI may explain a recommendation, but core scheduling should continue to work without AI.
+
+---
+
+22. DATA EXPORT, DELETION, AND OWNERSHIP
+
+Provide appropriate export and removal workflows.
+
+Learners must be able to export their own learning records and personal saved material in a documented format.
+
+Provide a safe account-deletion workflow that:
+
+- Requires appropriate authorization.
+- Explains what will be deleted.
+- Preserves unrelated canonical course content.
+- Deletes or anonymizes personal records according to the chosen retention policy.
+- Handles foreign-key relationships.
+- Avoids deleting another user's information.
+
+Canonical educational content must not be stored in the same ownership model as a learner's private notes.
+
+Audit administrator actions affecting content or user accounts.
+
+Document backup retention and deletion implications.
+
+---
+
+23. DEPLOYMENT AND OPERATIONAL DOCUMENTATION
+
+Create a detailed root "README.md" plus a "docs/" directory.
+
+At minimum include:
+
+- Architecture overview.
+- Repository structure.
+- Installation.
+- Environment variables.
+- Database setup.
+- Migration process.
+- Authentication setup.
+- Initial administrator provisioning.
+- AI provider configuration.
+- Provider testing.
+- AI budget controls.
+- Content-generation lifecycle.
+- Duplicate prevention.
+- Curriculum blueprint.
+- Seed data and licensing.
+- Running tests.
+- Local production build.
+- Deployment instructions.
+- Scheduler/worker setup.
+- Backup and restore.
+- Troubleshooting.
+- Security notes.
+- Privacy and data-retention notes.
+- Known limitations.
+- Cost and free-tier considerations.
+
+Include a complete ".env.example" with placeholders only, never real secrets.
+
+Document which integrations can be used for free and which options might incur cost. Do not promise that a third-party provider will remain free.
+
+Where free-tier limitations change over time, refer to the provider's current official documentation instead of permanently hardcoding an assumed quota.
+
+For AI provider privacy, document the fact that terms and data handling differ by provider, account tier, and service. Make it clear that the application must not send sensitive personal data unnecessarily.
+
+---
+
+24. SUGGESTED REPOSITORY ORGANIZATION
+
+Use a clear architecture. Adapt it to the existing repository and actual framework conventions.
+
+A possible structure:
+
+src/
+  app/
+    (public)/
+    (auth)/
+    (learner)/
+    admin/
+    api/
+  components/
+    ui/
+    layout/
+    learning/
+    vocabulary/
+    quizzes/
+    admin/
+  features/
+    auth/
+    curriculum/
+    vocabulary/
+    grammar/
+    sentence-lab/
+    quizzes/
+    spaced-repetition/
+    learner-progress/
+    ai-course-factory/
+    admin-control/
+  lib/
+    auth/
+    db/
+    security/
+    validation/
+    logging/
+    configuration/
+    rate-limits/
+  server/
+    ai/
+      providers/
+      routing/
+      cache/
+      usage/
+      schemas/
+    content/
+      generation/
+      validation/
+      deduplication/
+      publication/
+    jobs/
+    permissions/
+    analytics/
+  types/
+supabase/
+  migrations/
+  seed.sql
+  tests/
+scripts/
+  seed/
+  import/
+  maintenance/
+  checks/
+tests/
+  unit/
+  integration/
+  e2e/
+docs/
+  architecture.md
+  database.md
+  ai-course-factory.md
+  provider-setup.md
+  security.md
+  deployment.md
+  backups.md
+
+Keep privileged logic in server-only modules. Use architecture boundaries that are easy for a beginner developer to understand and extend.
+
+Do not create empty files just to match this diagram.
+
+---
+
+25. IMPLEMENTATION PHASES
+
+Complete these phases in sequence. Do not stop at the end of a phase to ask me whether you should continue.
+
+Phase 1 — Repository audit and foundation
+
+- Inspect repository.
+- Establish framework and dependency versions.
+- Identify current state.
+- Write concise architecture notes.
+- Configure strict TypeScript and linting.
+- Create design system.
+- Set up environment validation.
+- Ensure basic development and test commands work.
+
+Phase 2 — Database and identity
+
+- Design schema.
+- Create migrations.
+- Implement authentication.
+- Implement server authorization.
+- Implement RLS.
+- Add deterministic seed data.
+- Verify core data access.
+
+Phase 3 — Core learner journey
+
+- Landing page and onboarding.
+- Courses and lessons.
+- Beginner vocabulary.
+- Grammar.
+- Sentence Lab.
+- Quizzes and explanations.
+- Learner progress.
+- Notebook.
+- Spaced repetition.
+
+Make one complete learner journey work before adding every advanced feature.
+
+Phase 4 — AI provider infrastructure
+
+- Implement provider adapters.
+- Build safe secret configuration.
+- Implement routing and fallback.
+- Add timeout and retry policies.
+- Add request budget enforcement.
+- Add cache.
+- Add usage records.
+- Implement a mock provider for automated tests.
+
+Phase 5 — AI Course Factory
+
+- Curriculum blueprint.
+- Generation schemas.
+- Deterministic validation.
+- Deduplication and fingerprints.
+- Database-backed jobs.
+- Review workflow.
+- Publication process.
+- Resumable batches.
+- Safe content versioning.
+
+Phase 6 — Admin Control Center
+
+- Admin authorization.
+- Overview dashboard.
+- Provider configuration and diagnostics.
+- Job queue.
+- Content editor.
+- Duplicate console.
+- Course Factory controls.
+- User and role management.
+- Audit log.
+- Settings and feature flags.
+- Health and alert views.
+- Export and recovery documentation.
+
+Phase 7 — Advanced learner features
+
+- Listening.
+- Pronunciation.
+- Speaking practice.
+- Reading Academy.
+- Writing Academy.
+- IELTS preparation.
+- Original mock tests.
+- Advanced recommendation logic.
+- PWA and selected offline support.
+
+Phase 8 — Quality, security, and polish
+
+- Unit tests.
+- Database integration tests.
+- Playwright tests.
+- RLS and authorization tests.
+- Duplicate/concurrency tests.
+- Error-handling improvements.
+- Responsive/accessibility audit.
+- Performance improvements.
+- Dependency and configuration checks.
+
+Phase 9 — Final verification and handoff
+
+- Run lint.
+- Run typecheck.
+- Run tests.
+- Run the production build.
+- Fix regressions.
+- Check migrations and seed repeatability.
+- Inspect routes and UI.
+- Verify environment validation.
+- Review documentation.
+- Produce an exact implementation report.
+- Identify only the genuinely external tasks that cannot be completed without my accounts or credentials.
+
+---
+
+26. FINAL ACCEPTANCE CRITERIA
+
+The project is accepted only to the degree that these criteria are verifiably satisfied.
+
+Core functionality
+
+- The application launches in its documented local configuration.
+- The first-run experience leads to a usable beginner lesson.
+- Vocabulary and grammar pages display actual content.
+- Learners can submit an exercise and get a correctly calculated score.
+- Lesson completion persists in the configured database.
+- A saved vocabulary entry appears in the learner's notebook.
+- Due review items can be completed.
+- Learner progress is calculated from actual records.
+
+AI and content
+
+- The system supports multiple configured AI providers through adapters.
+- No provider key is exposed to the browser.
+- The application works without a configured AI provider.
+- Provider failures return controlled errors or fallbacks.
+- A generation job persists its progress.
+- AI output is validated before publication.
+- Exact duplicates are blocked by deterministic identity and database constraints.
+- Near duplicates can be detected and reviewed.
+- Retrying a job does not create duplicate content.
+- Existing published content is not regenerated automatically without a reason.
+- The administrator can pause generation.
+- Local budgets can stop further AI requests.
+- Failed jobs have useful diagnostics.
+
+Admin operations
+
+- Unauthorized users cannot access administrative data.
+- Provider configuration status is shown honestly.
+- An administrator can inspect and manage content.
+- An administrator can start a bounded generation batch.
+- Jobs can be inspected and safely retried.
+- Rejected content is not treated as published.
+- Audit logs record relevant privileged actions.
+- Health indicators distinguish healthy, failed, and unconfigured components.
+- Data export and backup limitations are documented.
+
+Quality and security
+
+- TypeScript has no unresolved errors under the configured check.
+- Lint succeeds or documented third-party/environment blockers remain.
+- Critical automated tests pass.
+- The production build succeeds where required environment configuration permits it.
+- Secret handling is safe.
+- RLS and server-side authorization are tested to the extent supported by the test environment.
+- The UI handles loading, empty, error, and offline states where relevant.
+- No core user action is represented by an inert button.
+- No fake provider status or fake success metrics remain.
+
+Honest handoff
+
+- Test results state which commands actually ran.
+- Untested integrations are identified explicitly.
+- External account setup is documented.
+- Known limitations are stated clearly.
+- No unsupported guarantee of zero bugs, perfect AI accuracy, unlimited free use, or permanent uptime is made.
+
+---
+
+27. FINAL INSTRUCTIONS TO THE CODING AGENT
+
+Start by inspecting the actual repository and available tools.
+
+Then implement the application directly.
+
+Make the strongest practical engineering decisions without asking me to select every detail.
+
+Prioritize this order when trade-offs arise:
+
+1. Security and data integrity.
+2. Correct beginner learning experience.
+3. Reliable quiz scoring and answer validation.
+4. Reliable curriculum and content storage.
+5. AI provider fallback and quota control.
+6. Duplicate prevention and repeat-safe generation.
+7. Complete administrator control.
+8. IELTS and advanced learning features.
+9. Visual refinement and optional enhancements.
+
+Do not sacrifice data correctness for a larger content count.
+
+Do not sacrifice security for convenience.
+
+Do not sacrifice reliability to claim that every conceivable feature is finished.
+
+Do not generate massive amounts of low-quality AI content just to make the database look full. Build the curriculum systematically and expand it with controlled jobs.
+
+If a required integration is blocked by missing credentials, create a complete integration with clear setup instructions and a functional fallback. Do not pretend the credentials exist.
+
+If the context window or execution limits are restrictive, implement in small, cohesive steps, preserve progress in the repository, and continue from the actual code state rather than restarting or discarding work.
+
+At the end, provide:
+
+- A concise feature summary.
+- The important files and migrations created.
+- The actual commands executed.
+- The real test and build results.
+- The local run instructions.
+- The required environment variables.
+- The first administrator setup instructions.
+- The AI provider setup instructions.
+- The deployment instructions.
+- The exact external configuration that remains.
+- Any known issues or unverified integrations.
+
+Begin now. Inspect the repository first, then build, test, fix, and document the actual application. Do not return only a plan.
